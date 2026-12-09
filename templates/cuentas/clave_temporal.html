@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block titulo %}Contraseña temporal{% endblock %}
+{% block contenido %}
+<h1 class="h3">Contraseña temporal de {{ usuario.username }}</h1>
+<div class="alert alert-warning">Entregá esta contraseña al usuario por un medio seguro. <strong>No se vuelve a mostrar.</strong> Deberá cambiarla y configurar el 2FA al ingresar.</div>
+<p class="fs-4"><code>{{ clave }}</code></p>
+<a href="{% url 'cuentas:usuarios' %}" class="btn btn-primary">Volver a usuarios</a>
+{% endblock %}

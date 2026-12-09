@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block titulo %}Bandeja de exámenes{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Bandeja de exámenes</h1>
+  <form method="get" class="d-flex gap-2"><label class="visually-hidden" for="fecha">Fecha</label><input id="fecha" type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}" class="form-control"><button class="btn btn-outline-primary">Ver</button></form></div>
+<div class="card"><div class="table-responsive"><table class="table mb-0 align-middle">
+  <thead><tr><th>Hora</th><th>Examen</th><th>Examinado</th><th>Documento</th><th>Edad</th><th>Trámite</th><th>Turno</th><th></th></tr></thead><tbody>
+  {% for tu in turnos %}<tr><td>{{ tu.hora|time:"H:i" }}</td><td>{{ tu.agenda.get_tipo_display }}</td><td>{{ tu.ciudadano.nombre_completo }}</td>
+    <td>{{ tu.ciudadano.tipo_documento }} {{ tu.ciudadano.numero_documento }}</td><td>{{ tu.ciudadano.edad }}</td>
+    <td>{% if tu.tramite %}{{ tu.tramite.numero }}<br><small class="text-muted">{{ tu.tramite.tipo_tramite.nombre }} · {{ tu.tramite.get_estado_display }}</small>{% else %}—{% endif %}</td>
+    <td>{{ tu.get_estado_display }}</td>
+    <td>{% if tu.tramite and tu.tramite.estado == 'EN_EVALUACION' %}<a class="btn btn-sm btn-primary" href="{% url 'examenes:nuevo' tu.tramite.numero %}?turno={{ tu.pk }}&tipo={{ tu.agenda.tipo }}">Registrar resultado</a>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="8" class="text-muted">No hay turnos de examen para esta fecha.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

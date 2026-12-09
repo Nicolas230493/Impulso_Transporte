@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block titulo %}Nuevo trámite{% endblock %}
+{% block contenido %}
+<h1 class="h3">Nuevo trámite</h1>
+<p class="text-muted">Pasos 2 a 4 · Tipo y categorías, licencia previa y confirmación</p>
+<div class="alert alert-light border"><strong>{{ c.nombre_completo }}</strong> · {{ c.tipo_documento }} {{ c.numero_documento }} · {{ edad }} años
+  <a href="{% url 'tramites:nuevo' %}" class="ms-2">Cambiar</a></div>
+<form method="post">{% csrf_token %}<input type="hidden" name="ciudadano" value="{{ c.uuid }}">
+<div class="card mb-3"><div class="card-header">2 · Tipo y categorías</div><div class="card-body">
+  {% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+  <div class="mb-3"><label class="form-label" for="id_tipo_tramite">Tipo de trámite *</label>{{ form.tipo_tramite }}{% for e in form.tipo_tramite.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}</div>
+  <fieldset><legend class="form-label fs-6">Categorías solicitadas</legend>
+    <div class="d-flex flex-wrap gap-3">{% for op in form.categorias %}<div class="form-check">{{ op.tag }} <label class="form-check-label" for="{{ op.id_for_label }}">{{ op.choice_label }}</label></div>{% endfor %}</div>
+  </fieldset>
+</div></div>
+<div class="card mb-3"><div class="card-header">3 · Licencia previa (renovación, duplicado, ampliación…)</div><div class="card-body row g-3">
+  <div class="col-md-6"><label class="form-label" for="id_licencia_previa">{{ form.licencia_previa.label }}</label>{{ form.licencia_previa }}</div>
+  <div class="col-md-6"><label class="form-label" for="id_licencia_previa_numero_externo">{{ form.licencia_previa_numero_externo.label }}</label>{{ form.licencia_previa_numero_externo }}</div>
+  <div class="col-md-6"><label class="form-label" for="id_antiguedad_declarada_desde">{{ form.antiguedad_declarada_desde.label }}</label>{{ form.antiguedad_declarada_desde }}<div class="form-text">{{ form.antiguedad_declarada_desde.help_text }}</div></div>
+  <div class="col-md-6"><label class="form-label" for="id_denuncia_numero">{{ form.denuncia_numero.label }}</label>{{ form.denuncia_numero }}</div>
+  <div class="col-12"><label class="form-label" for="id_motivo">{{ form.motivo.label }}</label>{{ form.motivo }}</div>
+</div></div>
+<div class="card mb-3"><div class="card-header">4 · Confirmación</div><div class="card-body">
+  <p class="mb-2">Al confirmar se genera el número de expediente y la lista de requisitos según el tipo de trámite y la edad del ciudadano.</p>
+  <button class="btn btn-primary">Confirmar e iniciar trámite</button> <a href="{% url 'ciudadanos:detalle' c.uuid %}" class="btn btn-link">Cancelar</a>
+</div></div>
+</form>
+{% endblock %}

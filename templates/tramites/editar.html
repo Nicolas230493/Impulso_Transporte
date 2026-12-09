@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Editar {{ t.numero }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">Editar trámite {{ t.numero }}</h1>
+<div class="card"><div class="card-body"><form method="post">{% csrf_token %}{% include "_form.html" with columnas="col-12" %}
+<button class="btn btn-primary mt-3">Guardar</button> <a href="{% url 'tramites:detalle' t.numero %}" class="btn btn-link">Cancelar</a></form></div></div>
+{% endblock %}

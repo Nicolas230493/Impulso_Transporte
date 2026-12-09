@@ -1,0 +1,2 @@
+Colocar aquí fullchain.pem y privkey.pem del dominio (por ejemplo, emitidos con certbot).
+Estos archivos NO se versionan.

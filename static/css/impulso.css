@@ -1,0 +1,29 @@
+:root { --impulso-azul: #1f3b57; --impulso-acento: #2b7bb9; }
+body { background: #f4f6f9; min-height: 100vh; }
+.sidebar { width: 240px; min-height: 100vh; background: var(--impulso-azul); }
+.sidebar .nav-link { color: #d5e1ec; border-radius: .375rem; padding: .45rem .75rem; }
+.sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255,255,255,.12); color: #fff; }
+.sidebar .seccion { color: #8fa9c1; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; margin: 1rem .75rem .25rem; }
+.marca { color: #fff; font-weight: 700; letter-spacing: .02em; }
+.marca small { display: block; font-weight: 400; color: #9fb7cd; font-size: .72rem; }
+main.contenido { flex: 1; min-width: 0; }
+.tarjeta-kpi .valor { font-size: 2rem; font-weight: 700; color: var(--impulso-azul); }
+.tarjeta-kpi .etiqueta { color: #5b6b7a; font-size: .85rem; }
+.badge.estado { font-weight: 600; }
+.bg-violeta { background-color: #6f42c1 !important; color: #fff; }
+.bg-verde-claro { background-color: #9be3b0 !important; }
+.bg-verde-oscuro { background-color: #14532d !important; color: #fff; }
+.timeline { list-style: none; padding-left: 1rem; border-left: 3px solid #cfd8e3; }
+.timeline li { position: relative; margin-bottom: 1rem; padding-left: .75rem; }
+.timeline li::before { content: ""; position: absolute; left: -1.45rem; top: .35rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--impulso-acento); }
+.login-caja { max-width: 420px; }
+.qr img { width: 220px; height: 220px; background: #fff; padding: .5rem; }
+.franja-llena { background: #fdecec; }
+.tabla-compacta td, .tabla-compacta th { padding: .35rem .5rem; font-size: .9rem; }
+.dato-protegido { color: #6c757d; font-style: italic; }
+.grafico-contenedor { position: relative; height: 260px; }
+.progress-bar[data-ancho] { width: 0; }
+.oculto { display: none !important; }
+:focus-visible { outline: 3px solid #f0ad4e; outline-offset: 2px; }
+@media (max-width: 991px) { .sidebar { width: 100%; min-height: auto; } .layout { flex-direction: column; } }
+@media print { .sidebar, .no-imprimir { display: none !important; } }

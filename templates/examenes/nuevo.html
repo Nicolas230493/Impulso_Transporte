@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block titulo %}Registrar examen{% endblock %}
+{% block contenido %}
+<h1 class="h3">Registrar resultado de examen</h1>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card"><div class="card-body">
+    {% if examinado.foto %}<img src="{% url 'archivo' examinado.foto.uuid %}?vista=1" class="img-fluid rounded mb-2" alt="Foto del examinado">{% endif %}
+    <h2 class="h5">{{ examinado.nombre }}</h2>
+    <p class="mb-1">{{ examinado.documento }} · {{ examinado.edad }} años</p>
+    <p class="mb-1">Trámite {{ t.numero }} · {{ t.tipo_tramite.nombre }}</p>
+    <p class="mb-0">Estado: {% estado_badge t.estado t.get_estado_display %}</p>
+    <p class="mt-2 mb-0">Categorías: {% for tc in categorias %}<span class="badge bg-secondary">{{ tc.categoria.codigo }} · {{ tc.get_resultado_display }}</span> {% endfor %}</p>
+  </div></div></div>
+  <div class="col-lg-8"><div class="card mb-3"><div class="card-body">
+    <form method="post">{% csrf_token %}{% include "_form.html" %}<button class="btn btn-primary mt-3">Registrar</button> <a href="{% url 'examenes:bandeja' %}" class="btn btn-link">Volver</a></form>
+  </div></div>
+  <div class="card"><div class="card-header">Intentos registrados</div><table class="table mb-0 tabla-compacta"><thead><tr><th>Fecha</th><th>Tipo</th><th>Intento</th><th>Resultado</th><th>Restricciones</th><th></th></tr></thead><tbody>
+    {% for e in previos %}<tr class="{% if e.anulado %}text-decoration-line-through text-muted{% endif %}"><td>{{ e.fecha|date:"d/m/Y" }}</td><td>{{ e.get_tipo_display }}{% if e.categoria %} {{ e.categoria.codigo }}{% endif %}</td><td>{{ e.intento }}</td><td>{{ e.get_resultado_display }}</td>
+      <td>{% if e.restricciones %}{% if ver_restricciones %}{{ e.restricciones }}{% else %}<span class="dato-protegido">[protegido]</span>{% endif %}{% endif %}</td>
+      <td>{% if not e.anulado and e.evaluador_id == user.pk %}<form method="post" action="{% url 'examenes:anular' e.pk %}" class="d-flex gap-1">{% csrf_token %}<label class="visually-hidden" for="ae-{{ e.pk }}">Motivo</label><input id="ae-{{ e.pk }}" name="motivo" class="form-control form-control-sm" placeholder="Motivo" required><button class="btn btn-sm btn-outline-danger">Anular</button></form>{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="6" class="text-muted">Sin intentos.</td></tr>{% endfor %}</tbody></table></div></div>
+</div>
+{% endblock %}

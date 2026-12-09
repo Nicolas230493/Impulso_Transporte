@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titulo %}Pagos{% endblock %}
+{% block contenido %}
+<h1 class="h3">Pagos registrados</h1>
+<form method="get" class="d-flex gap-2 mb-3"><label class="visually-hidden" for="desde">Desde</label><input id="desde" type="date" name="desde" value="{{ desde|date:'Y-m-d' }}" class="form-control"><label class="visually-hidden" for="hasta">Hasta</label><input id="hasta" type="date" name="hasta" value="{{ hasta|date:'Y-m-d' }}" class="form-control"><button class="btn btn-outline-primary">Filtrar</button></form>
+<p>Total registrado: <strong>{{ total|moneda }}</strong></p>
+<div class="card"><div class="table-responsive"><table class="table mb-0 tabla-compacta"><thead><tr><th>Fecha</th><th>Trámite</th><th>Concepto</th><th>Monto</th><th>Medio</th><th>Comprobante</th><th>Estado</th></tr></thead><tbody>
+{% for p in pagina %}<tr><td>{{ p.fecha_pago|date:"d/m/Y" }}</td><td>{% if perms_imp.tramite_ver %}<a href="{% url 'tramites:detalle' p.tramite.numero %}">{{ p.tramite.numero }}</a>{% else %}{{ p.tramite.numero }}{% endif %}</td><td>{{ p.concepto }}</td><td>{{ p.monto|moneda }}</td><td>{{ p.get_medio_display }}</td><td>{{ p.numero_comprobante }}</td><td>{{ p.get_estado_display }}</td></tr>
+{% empty %}<tr><td colspan="7" class="text-muted">Sin pagos en el período.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

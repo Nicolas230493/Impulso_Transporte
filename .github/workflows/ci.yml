@@ -1,0 +1,49 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  calidad-y-pruebas:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: impulso_app
+          POSTGRES_PASSWORD: impulso-ci
+          POSTGRES_DB: impulso_transporte
+        options: >-
+          --health-cmd "pg_isready -U impulso_app" --health-interval 5s --health-retries 10
+        ports: ["5432:5432"]
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.test
+      SECRET_KEY: ci-solo-pruebas-0123456789-abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
+      DATABASE_URL: postgres://impulso_app:impulso-ci@localhost:5432/impulso_transporte
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - run: sudo apt-get update && sudo apt-get install -y libmagic1
+      - run: pip install -r requirements/dev.txt
+      - name: Ruff
+        run: ruff check . && ruff format --check .
+      - name: Migraciones sin pendientes
+        run: python manage.py makemigrations --check --dry-run
+      - name: Pruebas y cobertura
+        run: |
+          coverage run -m pytest
+          coverage report
+          coverage json
+          python scripts/verificar_cobertura.py
+      - name: check --deploy
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+          ENTORNO: prod
+          ALLOWED_HOSTS: transporte.example.org
+        run: python manage.py check --deploy --fail-level WARNING
+      - name: Auditoría de dependencias
+        run: pip-audit -r requirements/base.txt --strict

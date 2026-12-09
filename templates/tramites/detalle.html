@@ -1,0 +1,128 @@
+{% extends "base.html" %}{% block titulo %}Trámite {{ t.numero }}{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ t.numero }} {% estado_badge t.estado t.get_estado_display %}</h1>
+    <div><a href="{% url 'ciudadanos:detalle' t.ciudadano.uuid %}">{{ t.ciudadano.nombre_completo }}</a> · {{ t.ciudadano.tipo_documento }} {{ t.ciudadano.numero_documento }}</div>
+    <div class="text-muted small">{{ t.tipo_tramite.nombre }} · iniciado el {{ t.fecha_inicio|date:"d/m/Y" }} por {{ t.atendido_por }}{% if t.autorizado_por %} · autorizado por {{ t.autorizado_por }} el {{ t.autorizado_en|date:"d/m/Y H:i" }}{% endif %}</div>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{% url 'tramites:comprobante' t.numero %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-printer" aria-hidden="true"></i> Constancia</a>
+    {% if t.editable and perms_imp.tramite_editar %}<a href="{% url 'tramites:editar' t.numero %}" class="btn btn-outline-primary btn-sm">Editar datos</a>{% endif %}
+  </div>
+</div>
+{% if t.estado == 'OBSERVADO' %}<div class="alert alert-warning"><strong>Observado:</strong> {{ t.observacion_actual }}</div>{% endif %}
+{% if t.motivo_rechazo %}<div class="alert alert-danger"><strong>Motivo de rechazo:</strong> {{ t.motivo_rechazo }}</div>{% endif %}
+{% if t.motivo_anulacion %}<div class="alert alert-dark"><strong>Motivo de anulación:</strong> {{ t.motivo_anulacion }}</div>{% endif %}
+
+{% if acciones or puede_autorizar or impedimentos or puede_anular %}
+<div class="card mb-3 no-imprimir"><div class="card-body d-flex flex-wrap gap-2 align-items-start">
+  {% for hacia, tr in acciones %}
+    {% if tr.codigo == 'T10' or tr.codigo == 'T11' %}
+      <form method="post" action="{% url 'tramites:estado' t.numero %}" class="d-flex gap-1">{% csrf_token %}
+        <input type="hidden" name="nuevo_estado" value="{{ hacia }}"><input type="hidden" name="version" value="{{ t.version }}">
+        <label class="visually-hidden" for="com-{{ tr.codigo }}">Comentario</label>
+        <input id="com-{{ tr.codigo }}" name="comentario" class="form-control form-control-sm" placeholder="{% if tr.codigo == 'T10' %}Motivo de la observación{% else %}Cómo se resolvió{% endif %}" required>
+        <button class="btn btn-sm {% if tr.codigo == 'T10' %}btn-warning{% else %}btn-outline-success{% endif %}">{{ tr.etiqueta }}</button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'tramites:estado' t.numero %}">{% csrf_token %}
+        <input type="hidden" name="nuevo_estado" value="{{ hacia }}"><input type="hidden" name="version" value="{{ t.version }}">
+        <button class="btn btn-sm btn-primary">{{ tr.etiqueta }}</button>
+      </form>
+    {% endif %}
+  {% endfor %}
+  {% if puede_autorizar %}
+    <a href="{% url 'tramites:autorizar' t.numero %}" class="btn btn-sm btn-success">Revisar y autorizar</a>
+    <form method="post" action="{% url 'tramites:rechazar' t.numero %}" class="d-flex gap-1" data-confirmar="¿Rechazar el trámite?">{% csrf_token %}
+      <input type="hidden" name="version" value="{{ t.version }}"><label class="visually-hidden" for="mot-rech">Motivo</label>
+      <input id="mot-rech" name="comentario" class="form-control form-control-sm" placeholder="Motivo del rechazo" required>
+      <button class="btn btn-sm btn-outline-danger">Rechazar</button></form>
+  {% elif impedimentos and perms_imp.tramite_autorizar %}
+    <div class="small text-muted">No podés autorizar: {{ impedimentos|join:" " }}</div>
+  {% endif %}
+  {% if puede_anular %}
+    <form method="post" action="{% url 'tramites:anular' t.numero %}" class="d-flex gap-1 ms-auto" data-confirmar="¿Anular el trámite? Esta acción es definitiva.">{% csrf_token %}
+      <input type="hidden" name="version" value="{{ t.version }}"><label class="visually-hidden" for="mot-anul">Motivo</label>
+      <input id="mot-anul" name="comentario" class="form-control form-control-sm" placeholder="Motivo de anulación" required>
+      <button class="btn btn-sm btn-outline-dark">Anular</button></form>
+  {% endif %}
+</div></div>
+{% endif %}
+
+<ul class="nav nav-tabs" role="tablist">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-doc" type="button" role="tab">Documentación <span class="badge bg-secondary">{{ doc_hechos }}/{{ doc_total }}</span></button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-pagos" type="button" role="tab">Pagos</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-exa" type="button" role="tab">Exámenes</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-turnos" type="button" role="tab">Turnos</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-lic" type="button" role="tab">Licencia</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-hist" type="button" role="tab">Historial</button></li>
+</ul>
+<div class="tab-content card border-top-0 rounded-0 rounded-bottom"><div class="card-body">
+<div class="tab-pane fade show active" id="tab-doc" role="tabpanel">
+  <p>Documentación verificada <strong>{{ doc_hechos }}/{{ doc_total }}</strong> (requisitos obligatorios)</p>
+  <div class="progress mb-3" role="progressbar" aria-label="Avance de documentación" aria-valuenow="{{ doc_hechos }}" aria-valuemin="0" aria-valuemax="{{ doc_total }}">
+    <div class="progress-bar" data-ancho="{% widthratio doc_hechos doc_total|default:1 100 %}"></div></div>
+  <div class="table-responsive"><table class="table align-middle tabla-compacta">
+    <thead><tr><th>Requisito</th><th>Estado</th><th>Archivo</th><th class="no-imprimir">Acciones</th></tr></thead><tbody>
+    {% for d, visible in documentos %}<tr>
+      <td>{{ d.requisito.nombre }}{% if not d.obligatorio %} <small class="text-muted">(opcional)</small>{% endif %}{% if d.es_sensible %} <span class="badge bg-light text-dark">sensible</span>{% endif %}
+        {% if d.motivo_rechazo and d.estado == 'RECHAZADO' %}<br><small class="text-danger">{{ d.motivo_rechazo }}</small>{% endif %}
+        {% if d.comentario %}<br><small class="text-muted">{{ d.comentario }}</small>{% endif %}</td>
+      <td>{{ d.get_estado_display }}{% if d.verificado_por %}<br><small class="text-muted">{{ d.verificado_por }}</small>{% endif %}</td>
+      <td>{% if d.archivo %}{% if visible %}<a href="{% url 'archivo' d.archivo.uuid %}">{{ d.archivo.nombre_original }}</a>{% else %}<span class="dato-protegido">[protegido]</span>{% endif %}{% else %}—{% endif %}</td>
+      <td class="no-imprimir">{% if documentos_editables %}
+        {% if perms_imp.tramite_editar and d.estado != 'VERIFICADO' %}<form method="post" enctype="multipart/form-data" action="{% url 'tramites:doc_subir' t.numero d.pk %}" class="d-flex gap-1 mb-1">{% csrf_token %}
+          <label class="visually-hidden" for="arch-{{ d.pk }}">Archivo</label><input id="arch-{{ d.pk }}" type="file" name="archivo" accept=".pdf,.jpg,.jpeg,.png" class="form-control form-control-sm" required>
+          <button class="btn btn-sm btn-outline-primary">Subir</button></form>{% endif %}
+        {% if perms_imp.documento_verificar and d.estado != 'VERIFICADO' %}
+          <form method="post" action="{% url 'tramites:doc_verificar' t.numero d.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success">Verificar</button></form>
+          <form method="post" action="{% url 'tramites:doc_rechazar' t.numero d.pk %}" class="d-inline-flex gap-1">{% csrf_token %}<label class="visually-hidden" for="rech-{{ d.pk }}">Motivo</label><input id="rech-{{ d.pk }}" name="motivo" class="form-control form-control-sm" placeholder="Motivo" required><button class="btn btn-sm btn-outline-danger">Rechazar</button></form>
+          <form method="post" action="{% url 'tramites:doc_no_aplica' t.numero d.pk %}" class="d-inline-flex gap-1 mt-1">{% csrf_token %}<label class="visually-hidden" for="na-{{ d.pk }}">Motivo</label><input id="na-{{ d.pk }}" name="motivo" class="form-control form-control-sm" placeholder="Por qué no aplica" required><button class="btn btn-sm btn-outline-secondary">No aplica</button></form>
+        {% endif %}
+      {% endif %}</td></tr>
+    {% empty %}<tr><td colspan="4" class="text-muted">Este tipo de trámite no tiene requisitos configurados.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+<div class="tab-pane fade" id="tab-pagos" role="tabpanel">
+  {% if conceptos_pendientes %}<div class="alert alert-warning">Conceptos pendientes: {% for a in conceptos_pendientes %}{{ a.concepto }} ({{ a.monto|moneda }}){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+  {% if perms_imp.pago_registrar and not t.es_final %}<a href="{% url 'pagos:nuevo' t.numero %}" class="btn btn-sm btn-primary mb-2">Registrar pago</a>{% endif %}
+  <table class="table tabla-compacta"><thead><tr><th>Fecha</th><th>Concepto</th><th>Monto</th><th>Medio</th><th>Comprobante</th><th>Estado</th><th></th></tr></thead><tbody>
+  {% for p in pagos %}<tr><td>{{ p.fecha_pago|date:"d/m/Y" }}</td><td>{{ p.concepto }}</td><td>{{ p.monto|moneda }}</td><td>{{ p.get_medio_display }}</td>
+    <td>{{ p.numero_comprobante }}{% if p.comprobante_archivo %} · <a href="{% url 'archivo' p.comprobante_archivo.uuid %}">archivo</a>{% endif %}</td>
+    <td>{{ p.get_estado_display }}{% if p.motivo_anulacion %}<br><small class="text-muted">{{ p.motivo_anulacion }}</small>{% endif %}</td>
+    <td>{% if perms_imp.pago_anular and p.estado == 'REGISTRADO' %}<form method="post" action="{% url 'pagos:anular' p.pk %}" class="d-flex gap-1" data-confirmar="¿Anular este pago?">{% csrf_token %}<label class="visually-hidden" for="anp-{{ p.pk }}">Motivo</label><input id="anp-{{ p.pk }}" name="motivo" class="form-control form-control-sm" placeholder="Motivo" required><button class="btn btn-sm btn-outline-danger">Anular</button></form>{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="7" class="text-muted">Sin pagos registrados.</td></tr>{% endfor %}</tbody></table>
+</div>
+<div class="tab-pane fade" id="tab-exa" role="tabpanel">
+  <p>Categorías: {% for tc in categorias %}<span class="badge {% if tc.resultado == 'DENEGADA' %}bg-danger{% elif tc.resultado == 'OTORGADA' %}bg-success{% else %}bg-secondary{% endif %}">{{ tc.categoria.codigo }} · {{ tc.get_resultado_display }}</span> {% empty %}—{% endfor %}</p>
+  <table class="table tabla-compacta"><thead><tr><th>Fecha</th><th>Tipo</th><th>Intento</th><th>Resultado</th><th>Evaluador</th><th>Restricciones</th></tr></thead><tbody>
+  {% for e in examenes %}<tr class="{% if e.anulado %}text-decoration-line-through text-muted{% endif %}"><td>{{ e.fecha|date:"d/m/Y H:i" }}</td><td>{{ e.get_tipo_display }}{% if e.categoria %} {{ e.categoria.codigo }}{% endif %}</td><td>{{ e.intento }}</td>
+    <td>{{ e.get_resultado_display }}{% if e.puntaje is not None %} ({{ e.puntaje }}){% endif %}{% if e.anulado %}<br><small>Anulado: {{ e.motivo_anulacion }}</small>{% endif %}</td><td>{{ e.evaluador }}</td>
+    <td>{% if e.restricciones %}{% if ver_restricciones %}{{ e.restricciones }}{% else %}<span class="dato-protegido">[protegido]</span>{% endif %}{% else %}—{% endif %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="text-muted">Sin exámenes registrados.</td></tr>{% endfor %}</tbody></table>
+</div>
+<div class="tab-pane fade" id="tab-turnos" role="tabpanel">
+  {% if perms_imp.turno_gestionar %}<a href="{% url 'turnos:agenda' %}" class="btn btn-sm btn-outline-primary mb-2">Asignar turno</a>{% endif %}
+  <table class="table tabla-compacta"><thead><tr><th>Fecha</th><th>Hora</th><th>Agenda</th><th>Estado</th></tr></thead><tbody>
+  {% for tu in turnos %}<tr><td>{{ tu.fecha|date:"d/m/Y" }}</td><td>{{ tu.hora|time:"H:i" }}</td><td>{{ tu.agenda.nombre }}</td><td>{{ tu.get_estado_display }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="text-muted">Sin turnos.</td></tr>{% endfor %}</tbody></table>
+</div>
+<div class="tab-pane fade" id="tab-lic" role="tabpanel">
+  {% if licencia %}
+    <dl class="row"><dt class="col-sm-3">Número oficial</dt><dd class="col-sm-9">{{ licencia.numero_oficial }}</dd>
+      <dt class="col-sm-3">Categorías</dt><dd class="col-sm-9">{{ licencia.codigos_categorias }}</dd>
+      <dt class="col-sm-3">Emisión / vencimiento</dt><dd class="col-sm-9">{{ licencia.fecha_emision|date:"d/m/Y" }} – {{ licencia.fecha_vencimiento|date:"d/m/Y" }}</dd>
+      <dt class="col-sm-3">Restricciones</dt><dd class="col-sm-9">{% if licencia.restricciones %}{% if ver_restricciones_licencia %}{{ licencia.restricciones }}{% else %}<span class="dato-protegido">[protegido]</span>{% endif %}{% else %}—{% endif %}</dd>
+      <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">{{ licencia.get_estado_display }}</dd></dl>
+    {% if perms_imp.entrega_registrar %}<a href="{% url 'licencias:entrega' licencia.pk %}" class="btn btn-sm btn-primary">{% if t.estado == 'LISTO_PARA_ENTREGA' %}Registrar entrega{% else %}Ver entrega{% endif %}</a>{% endif %}
+  {% elif t.estado == 'APROBADO' and perms_imp.licencia_registrar %}
+    <p>El trámite está aprobado. Registrá el número de licencia que otorgó el sistema oficial.</p>
+    <a href="{% url 'licencias:registrar' t.numero %}" class="btn btn-sm btn-primary">Registrar licencia emitida</a>
+  {% else %}<p class="text-muted">Todavía no se registró la licencia.</p>{% endif %}
+</div>
+<div class="tab-pane fade" id="tab-hist" role="tabpanel">
+  <ul class="timeline">{% for h in historial %}<li><strong>{{ h.get_estado_nuevo_display }}</strong> · {{ h.fecha|date:"d/m/Y H:i" }} · {{ h.usuario|default:"Sistema" }}{% if h.comentario %}<br><span class="text-muted">{{ h.comentario }}</span>{% endif %}</li>{% endfor %}</ul>
+</div>
+</div></div>
+{% endblock %}

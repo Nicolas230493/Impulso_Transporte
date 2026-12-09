@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Historial {{ t.numero }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">Historial de {{ t.numero }}</h1>
+<ul class="timeline mt-3">{% for h in historial %}<li><strong>{{ h.get_estado_nuevo_display }}</strong> · {{ h.fecha|date:"d/m/Y H:i" }} · {{ h.usuario|default:"Sistema" }}{% if h.comentario %}<br><span class="text-muted">{{ h.comentario }}</span>{% endif %}</li>{% endfor %}</ul>
+<a href="{% url 'tramites:detalle' t.numero %}">Volver al trámite</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block titulo %}Autorizar {{ t.numero }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">Autorización del trámite {{ t.numero }}</h1>
+<p>{{ t.ciudadano.nombre_completo }} · {{ t.ciudadano.tipo_documento }} {{ t.ciudadano.numero_documento }} · {{ t.tipo_tramite.nombre }}</p>
+{% if impedimentos %}<div class="alert alert-danger">{% for m in impedimentos %}{{ m }}<br>{% endfor %}</div>{% endif %}
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Documentación</div><ul class="list-group list-group-flush">
+    {% for d in documentos %}<li class="list-group-item d-flex justify-content-between"><span>{{ d.requisito.nombre }}{% if not d.obligatorio %} <small class="text-muted">(opcional)</small>{% endif %}</span><span>{{ d.get_estado_display }}</span></li>{% endfor %}</ul></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Pagos</div><ul class="list-group list-group-flush">
+    {% for p in pagos %}<li class="list-group-item d-flex justify-content-between"><span>{{ p.concepto }} · {{ p.numero_comprobante }}</span><span>{{ p.monto|moneda }} · {{ p.get_estado_display }}</span></li>{% empty %}<li class="list-group-item text-muted">Sin pagos.</li>{% endfor %}</ul></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Exámenes</div><ul class="list-group list-group-flush">
+    {% for e in examenes %}<li class="list-group-item d-flex justify-content-between"><span>{{ e.get_tipo_display }}{% if e.categoria %} {{ e.categoria.codigo }}{% endif %} · intento {{ e.intento }}</span><span>{{ e.get_resultado_display }}</span></li>{% empty %}<li class="list-group-item text-muted">No requiere exámenes.</li>{% endfor %}</ul></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-header">Categorías a otorgar</div><ul class="list-group list-group-flush">
+    {% for tc in categorias %}<li class="list-group-item d-flex justify-content-between"><span>{{ tc.categoria }}</span><span>{% if tc.resultado == 'DENEGADA' %}<span class="badge bg-danger">Denegada</span>{% else %}<span class="badge bg-success">Se otorga</span>{% endif %}</span></li>{% empty %}<li class="list-group-item text-muted">Sin categorías.</li>{% endfor %}</ul></div></div>
+</div>
+{% if not impedimentos %}
+<form method="post" class="card card-body mt-3">{% csrf_token %}<input type="hidden" name="version" value="{{ t.version }}">
+  <label class="form-label" for="comentario">Comentario (opcional)</label><textarea id="comentario" name="comentario" class="form-control mb-2" rows="2"></textarea>
+  <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="confirmo" value="si" id="confirmo" required><label class="form-check-label" for="confirmo">Revisé el resumen y autorizo el trámite.</label></div>
+  <div><button class="btn btn-success">Autorizar</button> <a href="{% url 'tramites:detalle' t.numero %}" class="btn btn-link">Volver</a></div>
+</form>
+{% endif %}
+{% endblock %}

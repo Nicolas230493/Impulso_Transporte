@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block titulo %}Trámites{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Trámites</h1>
+  {% if perms_imp.tramite_crear %}<a href="{% url 'tramites:nuevo' %}" class="btn btn-primary"><i class="bi bi-plus" aria-hidden="true"></i> Nuevo trámite</a>{% endif %}</div>
+<form method="get" class="card card-body mb-3"><div class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label" for="id_q">Buscar</label>{{ form.q }}</div>
+  <div class="col-md-3"><label class="form-label" for="id_estado">Estado</label>{{ form.estado }}</div>
+  <div class="col-md-2"><label class="form-label" for="id_tipo">Tipo</label>{{ form.tipo }}</div>
+  <div class="col-md-2"><label class="form-label" for="id_desde">Desde</label>{{ form.desde }}</div>
+  <div class="col-md-2"><label class="form-label" for="id_hasta">Hasta</label>{{ form.hasta }}</div>
+  {{ form.operador }}
+  <div class="col-12"><button class="btn btn-outline-primary">Filtrar</button> <a href="{% url 'tramites:lista' %}" class="btn btn-link">Limpiar</a></div>
+</div></form>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>Número</th><th>Ciudadano</th><th>Tipo</th><th>Inicio</th><th>Operador</th><th>Estado</th></tr></thead>
+  <tbody>{% for t in pagina %}<tr>
+    <td><a href="{% url 'tramites:detalle' t.numero %}">{{ t.numero }}</a></td>
+    <td>{{ t.ciudadano.nombre_completo }}<br><small class="text-muted">{{ t.ciudadano.numero_documento }}</small></td>
+    <td>{{ t.tipo_tramite.nombre }}</td><td>{{ t.fecha_inicio|date:"d/m/Y" }}</td><td>{{ t.atendido_por }}</td>
+    <td>{% estado_badge t.estado t.get_estado_display %}</td></tr>
+  {% empty %}<tr><td colspan="6" class="text-muted">No hay trámites con esos filtros.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+<div class="mt-3">{% include "_paginacion.html" %}</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+# Entorno de DESARROLLO. Para producción usar docker-compose.prod.yml.
+name: impulso-transporte-dev
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DEV_DB_ADMIN_PASSWORD:-postgres-dev}
+      APP_DB_USER: impulso_app
+      APP_DB_PASSWORD: ${DEV_DB_PASSWORD:-impulso-dev}
+      APP_DB_NAME: impulso_transporte
+      APP_DB_EXTRA: CREATEDB
+    volumes:
+      - db_dev:/var/lib/postgresql/data
+      - ./docker/db/01-usuario-app.sh:/docker-entrypoint-initdb.d/01-usuario-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 10
+    # Sin puertos publicados (SEC-22).
+
+  web:
+    build:
+      context: .
+      args:
+        REQUIREMENTS: requirements/dev.txt
+    image: impulso-transporte-dev:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    command: sh -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      ENTORNO: dev
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      SECRET_KEY: ${DEV_SECRET_KEY:-dev-solo-local-no-usar-en-produccion-0123456789abcdefghijklmnop}
+      DATABASE_URL: postgres://impulso_app:${DEV_DB_PASSWORD:-impulso-dev}@db:5432/impulso_transporte
+      DOCUMENTOS_ROOT: /app/data/private
+      HOME: /tmp
+      REQUIERE_2FA_OPERATIVOS: ${REQUIERE_2FA_OPERATIVOS:-true}
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_dev:

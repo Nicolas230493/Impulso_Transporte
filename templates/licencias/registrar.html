@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titulo %}Registrar licencia{% endblock %}
+{% block contenido %}
+<h1 class="h3">Registrar licencia emitida · {{ t.numero }}</h1>
+<p>{{ t.ciudadano.nombre_completo }} · Categorías a otorgar: {% for tc in categorias %}{% if tc.resultado == 'OTORGADA' %}<span class="badge bg-success">{{ tc.categoria.codigo }}</span> {% endif %}{% endfor %}</p>
+<div class="alert alert-light border">Impulso Transporte <strong>no emite</strong> la licencia: registrá el número que asignó el sistema oficial de emisión.</div>
+{% if not propuesta %}<div class="alert alert-warning">No hay regla de vigencia aplicable: ingresá el vencimiento que figura en el carnet y explicá el motivo.</div>
+{% else %}<p>Vencimiento propuesto: <strong>{{ propuesta|date:"d/m/Y" }}</strong></p>{% endif %}
+<div class="card"><div class="card-body"><form method="post">{% csrf_token %}{% include "_form.html" %}<button class="btn btn-primary mt-3">Registrar</button> <a href="{% url 'tramites:detalle' t.numero %}" class="btn btn-link">Cancelar</a></form></div></div>
+{% endblock %}

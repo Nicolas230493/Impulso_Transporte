@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load static %}{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Hola, {{ user.first_name|default:user.username }}</h1>
+  <span class="text-muted">{{ hoy|date:"l d/m/Y" }}</span>
+</div>
+{% if ver_tablero %}
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3"><div class="card tarjeta-kpi"><div class="card-body"><div class="valor">{{ resumen.tramites_periodo }}</div><div class="etiqueta">Trámites del mes</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card tarjeta-kpi"><div class="card-body"><div class="valor">{{ resumen.pendientes }}</div><div class="etiqueta">Trámites pendientes{% if pendientes_autorizacion %} · {{ pendientes_autorizacion }} esperan autorización{% endif %}</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card tarjeta-kpi"><div class="card-body"><div class="valor">{{ resumen.entregadas }}</div><div class="etiqueta">Licencias entregadas en el mes</div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card tarjeta-kpi"><div class="card-body"><div class="valor">{{ resumen.turnos_hoy }}</div><div class="etiqueta">Turnos de hoy</div></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-xl-7"><div class="card h-100"><div class="card-header">Actividad semanal</div><div class="card-body"><div class="grafico-contenedor"><canvas id="grafico-semanal" aria-label="Gráfico de trámites iniciados y licencias entregadas por semana" role="img"></canvas></div></div></div></div>
+  <div class="col-xl-5"><div class="card h-100"><div class="card-header">Últimos trámites</div>
+    <ul class="list-group list-group-flush">{% for t in ultimos %}
+      <li class="list-group-item d-flex justify-content-between align-items-center"><span><a href="{% url 'tramites:detalle' t.numero %}">{{ t.numero }}</a> · {{ t.ciudadano.nombre_completo }}<br><small class="text-muted">{{ t.tipo_tramite.nombre }}</small></span>{% estado_badge t.estado t.get_estado_display %}</li>
+    {% empty %}<li class="list-group-item text-muted">Sin trámites todavía.</li>{% endfor %}</ul></div></div>
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header">Trámites observados</div>
+    <ul class="list-group list-group-flush">{% for t in observados %}
+      <li class="list-group-item"><a href="{% url 'tramites:detalle' t.numero %}">{{ t.numero }}</a> · {{ t.ciudadano.nombre_completo }}<br><small class="text-muted">{{ t.observacion_actual|truncatechars:90 }}</small></li>
+    {% empty %}<li class="list-group-item text-muted">No hay trámites observados.</li>{% endfor %}</ul></div></div>
+  {% if proximas is not None %}
+  <div class="col-xl-6"><div class="card h-100"><div class="card-header d-flex justify-content-between">Licencias que vencen en {{ dias_aviso }} días <a href="{% url 'licencias:proximas' %}">Ver todas</a></div>
+    <ul class="list-group list-group-flush">{% for l in proximas %}
+      <li class="list-group-item d-flex justify-content-between"><span>{{ l.ciudadano.nombre_completo }} · {{ l.numero_oficial }}</span><span>{{ l.fecha_vencimiento|date:"d/m/Y" }}</span></li>
+    {% empty %}<li class="list-group-item text-muted">Ninguna.</li>{% endfor %}</ul></div></div>
+  {% endif %}
+</div>
+{% endif %}
+{% if bandeja is not None %}
+<div class="card mt-4"><div class="card-header d-flex justify-content-between">Exámenes de hoy <a href="{% url 'examenes:bandeja' %}">Ir a la bandeja</a></div>
+  <ul class="list-group list-group-flush">{% for t in bandeja %}<li class="list-group-item">{{ t.hora|time:"H:i" }} · {{ t.agenda.nombre }} · {{ t.ciudadano.nombre_completo }}</li>{% empty %}<li class="list-group-item text-muted">No hay turnos de examen hoy.</li>{% endfor %}</ul>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if ver_tablero %}<script src="{% static 'vendor/chart.umd.min.js' %}"></script><script src="{% static 'js/dashboard.js' %}"></script>{% endif %}{% endblock %}

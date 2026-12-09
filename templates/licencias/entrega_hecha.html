@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block titulo %}Entrega registrada{% endblock %}
+{% block contenido %}
+<h1 class="h3">Licencia {{ lic.numero_oficial }} entregada</h1>
+<p>Entregada el {{ e.fecha|date:"d/m/Y H:i" }} por {{ e.entregado_por }} a {% if e.receptor_es_titular %}el titular{% else %}{{ e.receptor_nombre_completo }} ({{ e.receptor_tipo_documento }} {{ e.receptor_numero_documento }}){% endif %}.</p>
+<a class="btn btn-primary" href="{% url 'licencias:constancia' lic.pk %}">Constancia PDF</a>
+{% if lic.tramite %}<a class="btn btn-link" href="{% url 'tramites:detalle' lic.tramite.numero %}">Volver al trámite</a>{% endif %}
+{% endblock %}

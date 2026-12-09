@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titulo %}Registrar pago{% endblock %}
+{% block contenido %}
+<h1 class="h3">Registrar pago · {{ t.numero }}</h1>
+<p>{{ t.ciudadano.nombre_completo }} · {{ t.tipo_tramite.nombre }}</p>
+{% if pendientes %}<div class="alert alert-info">Conceptos pendientes: {% for a in pendientes %}{{ a.concepto }} ({{ a.monto|moneda }}){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+<div class="card"><div class="card-body"><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "_form.html" %}
+  <p class="form-text mt-3">El monto se toma del arancel vigente a la fecha de pago y no es editable.</p>
+  <button class="btn btn-primary">Registrar</button> <a href="{% url 'tramites:detalle' t.numero %}" class="btn btn-link">Cancelar</a></form></div></div>
+{% endblock %}

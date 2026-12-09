@@ -1,0 +1,20 @@
+{% if form.non_field_errors %}<div class="alert alert-danger" role="alert">{% for e in form.non_field_errors %}{{ e }}<br>{% endfor %}</div>{% endif %}
+{% for campo in form.hidden_fields %}{{ campo }}{% endfor %}
+<div class="row g-3">
+{% for campo in form.visible_fields %}
+  <div class="{{ columnas|default:'col-md-6' }}">
+    {% if campo.widget_type == 'checkbox' %}
+      <div class="form-check mt-4">{{ campo }} <label class="form-check-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label></div>
+    {% elif campo.widget_type == 'checkboxselectmultiple' or campo.widget_type == 'radioselect' %}
+      <fieldset><legend class="form-label fs-6">{{ campo.label }}</legend>
+        <div class="d-flex flex-wrap gap-3">{% for op in campo %}<div class="form-check">{{ op.tag }} <label class="form-check-label" for="{{ op.id_for_label }}">{{ op.choice_label }}</label></div>{% endfor %}</div>
+      </fieldset>
+    {% else %}
+      <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} <span class="text-danger" aria-hidden="true">*</span>{% endif %}</label>
+      {% if campo.errors %}{{ campo|add_class:"form-control is-invalid" }}{% else %}{{ campo }}{% endif %}
+    {% endif %}
+    {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+    {% for e in campo.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+  </div>
+{% endfor %}
+</div>

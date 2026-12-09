@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">{{ titulo }} · {% if obj %}editar{% else %}nuevo{% endif %}</h1>
+<div class="card"><div class="card-body"><form method="post">{% csrf_token %}{% include "_form.html" %}<button class="btn btn-primary mt-3">Guardar</button> <a href="{% url 'catalogos:lista' clave %}" class="btn btn-link">Cancelar</a></form></div></div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block titulo %}Registro de auditoría{% endblock %}
+{% block contenido %}
+<h1 class="h3">Registro de auditoría #{{ r.pk }}</h1>
+<dl class="row"><dt class="col-sm-2">Fecha</dt><dd class="col-sm-10">{{ r.fecha|date:"d/m/Y H:i:s" }}</dd>
+<dt class="col-sm-2">Usuario</dt><dd class="col-sm-10">{{ r.usuario|default:"Sistema" }}</dd><dt class="col-sm-2">IP</dt><dd class="col-sm-10">{{ r.ip|default:"—" }}</dd>
+<dt class="col-sm-2">Acción</dt><dd class="col-sm-10">{{ r.get_accion_display }}</dd><dt class="col-sm-2">Entidad</dt><dd class="col-sm-10">{{ r.entidad }} {{ r.entidad_id }}</dd>
+<dt class="col-sm-2">Descripción</dt><dd class="col-sm-10">{{ r.descripcion }}</dd><dt class="col-sm-2">Request ID</dt><dd class="col-sm-10"><code>{{ r.request_id|default:"—" }}</code></dd></dl>
+<h2 class="h5">Cambios</h2>
+<table class="table tabla-compacta"><thead><tr><th>Campo</th><th>Anterior</th><th>Nuevo</th></tr></thead><tbody>
+{% for campo, valores in r.cambios.items %}<tr><td>{{ campo }}</td><td>{{ valores.0|default_if_none:"—" }}</td><td>{{ valores.1|default_if_none:"—" }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">Sin detalle de cambios.</td></tr>{% endfor %}</tbody></table>
+<a href="{% url 'auditoria:lista' %}">Volver</a>
+{% endblock %}

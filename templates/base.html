@@ -1,0 +1,58 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Impulso Transporte{% endblock %} · Municipalidad de La Banda</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/impulso.css' %}">
+</head>
+<body>
+{% if cuenta_lista %}
+<div class="d-flex layout">
+  <nav class="sidebar p-3 no-imprimir" aria-label="Menú principal">
+    <a href="/" class="d-block text-decoration-none mb-3 marca">Impulso Transporte<small>Municipalidad de La Banda</small></a>
+    <ul class="nav flex-column">
+      <li><a class="nav-link" href="/"><i class="bi bi-speedometer2" aria-hidden="true"></i> Inicio</a></li>
+      {% if perms_imp.ciudadano_ver or perms_imp.tramite_ver %}<li class="seccion">Atención</li>{% endif %}
+      {% if perms_imp.ciudadano_ver %}<li><a class="nav-link" href="{% url 'ciudadanos:lista' %}"><i class="bi bi-people" aria-hidden="true"></i> Ciudadanos</a></li>{% endif %}
+      {% if perms_imp.tramite_crear %}<li><a class="nav-link" href="{% url 'tramites:nuevo' %}"><i class="bi bi-plus-circle" aria-hidden="true"></i> Nuevo trámite</a></li>{% endif %}
+      {% if perms_imp.tramite_ver %}<li><a class="nav-link" href="{% url 'tramites:lista' %}"><i class="bi bi-folder2-open" aria-hidden="true"></i> Trámites</a></li>{% endif %}
+      {% if perms_imp.turno_gestionar %}<li><a class="nav-link" href="{% url 'turnos:agenda' %}"><i class="bi bi-calendar3" aria-hidden="true"></i> Turnos</a></li>{% endif %}
+      {% if perms_imp.tramite_ver %}<li><a class="nav-link" href="{% url 'licencias:lista' %}"><i class="bi bi-person-vcard" aria-hidden="true"></i> Licencias</a></li>{% endif %}
+      {% if perms_imp.examen_registrar %}<li class="seccion">Evaluación</li>
+      <li><a class="nav-link" href="{% url 'examenes:bandeja' %}"><i class="bi bi-clipboard-check" aria-hidden="true"></i> Bandeja de exámenes</a></li>{% endif %}
+      {% if perms_imp.reporte_ver or perms_imp.auditoria_ver %}<li class="seccion">Control</li>{% endif %}
+      {% if perms_imp.reporte_ver %}<li><a class="nav-link" href="{% url 'reportes:indice' %}"><i class="bi bi-bar-chart" aria-hidden="true"></i> Reportes</a></li>
+      <li><a class="nav-link" href="{% url 'pagos:lista' %}"><i class="bi bi-cash-coin" aria-hidden="true"></i> Pagos</a></li>
+      <li><a class="nav-link" href="{% url 'licencias:proximas' %}"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Próximas a vencer</a></li>{% endif %}
+      {% if perms_imp.auditoria_ver %}<li><a class="nav-link" href="{% url 'auditoria:lista' %}"><i class="bi bi-shield-check" aria-hidden="true"></i> Auditoría</a></li>{% endif %}
+      {% if perms_imp.usuario_gestionar or perms_imp.catalogo_gestionar %}<li class="seccion">Administración</li>{% endif %}
+      {% if perms_imp.usuario_gestionar %}<li><a class="nav-link" href="{% url 'cuentas:usuarios' %}"><i class="bi bi-person-gear" aria-hidden="true"></i> Usuarios</a></li>{% endif %}
+      {% if perms_imp.catalogo_gestionar %}<li><a class="nav-link" href="{% url 'catalogos:indice' %}"><i class="bi bi-sliders" aria-hidden="true"></i> Catálogos</a></li>
+      <li><a class="nav-link" href="{% url 'licencias:historica' %}"><i class="bi bi-archive" aria-hidden="true"></i> Carga histórica</a></li>{% endif %}
+    </ul>
+    <hr class="border-secondary">
+    <div class="small text-light mb-2"><i class="bi bi-person-circle" aria-hidden="true"></i> {{ user.get_full_name|default:user.username }}<br><span class="text-white-50">{{ user.roles|join:", " }}</span></div>
+    <a class="nav-link small" href="{% url 'cuentas:cambiar_password' %}">Cambiar contraseña</a>
+    <form method="post" action="{% url 'cuentas:logout' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-light mt-2 w-100">Cerrar sesión</button></form>
+  </nav>
+  <main class="contenido p-4" id="contenido">
+{% else %}
+<div class="container py-5">
+  <main id="contenido">
+{% endif %}
+    {% for m in messages %}
+      <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags }}{% endif %} alert-dismissible fade show" role="alert">
+        {{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+      </div>
+    {% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+</div>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

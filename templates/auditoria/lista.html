@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block titulo %}Auditoría{% endblock %}
+{% block contenido %}
+<h1 class="h3">Auditoría</h1>
+<form method="get" class="card card-body mb-3"><div class="row g-2 align-items-end">
+  <div class="col-md-2"><label class="form-label" for="usuario">Usuario</label><select id="usuario" name="usuario" class="form-select"><option value="">Todos</option>{% for u in usuarios %}<option value="{{ u.pk }}"{% if f.usuario == u.pk|stringformat:"s" %} selected{% endif %}>{{ u.username }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="entidad">Entidad</label><select id="entidad" name="entidad" class="form-select"><option value="">Todas</option>{% for e in entidades %}<option{% if f.entidad == e %} selected{% endif %}>{{ e }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="accion">Acción</label><select id="accion" name="accion" class="form-select"><option value="">Todas</option>{% for v, e in acciones %}<option value="{{ v }}"{% if f.accion == v %} selected{% endif %}>{{ e }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="desde">Desde</label><input id="desde" type="date" name="desde" value="{{ f.desde }}" class="form-control"></div>
+  <div class="col-md-2"><label class="form-label" for="hasta">Hasta</label><input id="hasta" type="date" name="hasta" value="{{ f.hasta }}" class="form-control"></div>
+  <div class="col-md-2"><button class="btn btn-outline-primary w-100">Filtrar</button></div></div></form>
+<div class="card"><div class="table-responsive"><table class="table mb-0 tabla-compacta"><thead><tr><th>Fecha</th><th>Usuario</th><th>IP</th><th>Acción</th><th>Entidad</th><th>Descripción</th></tr></thead><tbody>
+{% for r in pagina %}<tr><td><a href="{% url 'auditoria:detalle' r.pk %}">{{ r.fecha|date:"d/m/Y H:i:s" }}</a></td><td>{{ r.usuario.username|default:"sistema" }}</td><td>{{ r.ip|default:"—" }}</td><td>{{ r.get_accion_display }}</td><td>{{ r.entidad }} {{ r.entidad_id }}</td><td>{{ r.descripcion }}</td></tr>
+{% empty %}<tr><td colspan="6" class="text-muted">Sin registros.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="mt-3">{% include "_paginacion.html" %}</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block titulo %}Nuevo trámite{% endblock %}
+{% block contenido %}
+<h1 class="h3">Nuevo trámite</h1>
+<p class="text-muted">Paso 1 de 4 · Ciudadano</p>
+<div class="card"><div class="card-body">
+  <label class="form-label" for="buscar-dni">DNI del ciudadano</label>
+  <input id="buscar-dni" class="form-control form-control-lg" inputmode="numeric" autocomplete="off" placeholder="Ej.: 30123456" autofocus
+         data-destino="{% url 'tramites:nuevo' %}?ciudadano=UUID" data-alta="{% url 'ciudadanos:nuevo' %}" data-siguiente="tramite" data-texto-existe="Continuar">
+  <div id="resultado-dni" aria-live="polite"></div>
+  <p class="form-text">Si el ciudadano no existe, se ofrece registrarlo y se vuelve a este asistente.</p>
+</div></div>
+{% endblock %}

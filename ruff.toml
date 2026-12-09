@@ -1,0 +1,11 @@
+line-length = 140
+target-version = "py312"
+extend-exclude = ["apps/*/migrations"]
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "DJ", "SIM", "BLE"]
+ignore = ["S101", "S105", "S106", "S311", "S603", "B904", "DJ001", "DJ008", "DJ012", "SIM105"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S", "B017", "E731"]
+"config/settings/*" = ["F405", "F403"]

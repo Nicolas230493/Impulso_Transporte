@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% block titulo %}{{ c.nombre_completo }}{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+  <div><h1 class="h3 mb-0">{{ c.nombre_completo }}</h1><div class="text-muted">{{ c.tipo_documento }} {{ c.numero_documento }} · {{ edad }} años</div></div>
+  <div class="d-flex gap-2">
+    {% if perms_imp.tramite_crear %}<a class="btn btn-primary" href="{% url 'tramites:nuevo' %}?ciudadano={{ c.uuid }}">Iniciar trámite</a>{% endif %}
+    {% if perms_imp.ciudadano_editar %}<a class="btn btn-outline-primary" href="{% url 'ciudadanos:editar' c.uuid %}">Editar</a>
+    <a class="btn btn-outline-secondary" href="{% url 'ciudadanos:informe' c.uuid %}" title="Ley 25.326, derecho de acceso">Informe de datos</a>{% endif %}
+  </div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="card"><div class="card-body">
+    {% if c.foto %}<img src="{% url 'archivo' c.foto.uuid %}?vista=1" alt="Foto de {{ c.nombre_completo }}" class="img-fluid rounded mb-3">{% endif %}
+    <dl class="row mb-0 small">
+      <dt class="col-5">Sexo</dt><dd class="col-7">{{ c.get_sexo_display }}</dd>
+      <dt class="col-5">Nacimiento</dt><dd class="col-7">{{ c.fecha_nacimiento|date:"d/m/Y" }}</dd>
+      <dt class="col-5">Nacionalidad</dt><dd class="col-7">{{ c.nacionalidad }}</dd>
+      <dt class="col-5">Domicilio</dt><dd class="col-7">{{ c.domicilio|default:"—" }}</dd>
+      <dt class="col-5">Teléfono</dt><dd class="col-7">{{ c.telefono|default:"—" }}</dd>
+      <dt class="col-5">Correo</dt><dd class="col-7">{{ c.email|default:"—" }}</dd>
+      {% if ver_salud %}<dt class="col-5">Grupo sanguíneo</dt><dd class="col-7">{{ c.grupo_sanguineo|default:"—" }}</dd>
+      <dt class="col-5">Donante</dt><dd class="col-7">{{ c.get_donante_organos_display }}</dd>{% endif %}
+      {% if c.observaciones %}<dt class="col-5">Observaciones</dt><dd class="col-7">{{ c.observaciones|linebreaksbr }}</dd>{% endif %}
+    </dl></div></div></div>
+  <div class="col-lg-8">
+    {% if perms_imp.tramite_ver %}<div class="card mb-3"><div class="card-header">Trámites</div><div class="table-responsive"><table class="table mb-0 tabla-compacta">
+      <thead><tr><th>Número</th><th>Tipo</th><th>Inicio</th><th>Estado</th></tr></thead><tbody>
+      {% for t in tramites %}<tr><td><a href="{% url 'tramites:detalle' t.numero %}">{{ t.numero }}</a></td><td>{{ t.tipo_tramite.nombre }}</td><td>{{ t.fecha_inicio|date:"d/m/Y" }}</td><td>{% estado_badge t.estado t.get_estado_display %}</td></tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">Sin trámites.</td></tr>{% endfor %}</tbody></table></div></div>{% endif %}
+    <div class="card mb-3"><div class="card-header">Licencias</div><div class="table-responsive"><table class="table mb-0 tabla-compacta">
+      <thead><tr><th>Número oficial</th><th>Categorías</th><th>Emisión</th><th>Vencimiento</th><th>Estado</th></tr></thead><tbody>
+      {% for l in licencias %}<tr><td>{{ l.numero_oficial }}{% if l.carga_historica %} <span class="badge bg-light text-dark">histórica</span>{% endif %}</td>
+        <td>{% for lc in l.categorias.all %}{{ lc.categoria.codigo }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        <td>{{ l.fecha_emision|date:"d/m/Y" }}</td><td>{{ l.fecha_vencimiento|date:"d/m/Y" }}</td><td>{{ l.get_estado_display }}</td></tr>
+      {% empty %}<tr><td colspan="5" class="text-muted">Sin licencias registradas.</td></tr>{% endfor %}</tbody></table></div></div>
+    <div class="card"><div class="card-header">Turnos</div><div class="table-responsive"><table class="table mb-0 tabla-compacta">
+      <thead><tr><th>Fecha</th><th>Hora</th><th>Agenda</th><th>Estado</th></tr></thead><tbody>
+      {% for tu in turnos %}<tr><td>{{ tu.fecha|date:"d/m/Y" }}</td><td>{{ tu.hora|time:"H:i" }}</td><td>{{ tu.agenda.nombre }}</td><td>{{ tu.get_estado_display }}</td></tr>
+      {% empty %}<tr><td colspan="4" class="text-muted">Sin turnos.</td></tr>{% endfor %}</tbody></table></div></div>
+  </div>
+</div>
+{% endblock %}

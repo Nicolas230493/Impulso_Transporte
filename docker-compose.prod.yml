@@ -1,0 +1,104 @@
+# PRODUCCIÓN (§18.1). Solo Nginx publica puertos (SEC-22).
+# Uso: docker compose -f docker-compose.prod.yml --env-file .env up -d --build
+name: impulso-transporte
+
+x-app: &app
+  build: .
+  image: impulso-transporte:latest
+  env_file: ${ENV_FILE:-.env}
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    DOCUMENTOS_ROOT: /data/private
+    ARCHIVOS_X_ACCEL: "true"
+    CONFIAR_X_REAL_IP: "true"
+  volumes:
+    - documentos:/data/private
+    - estaticos:/app/staticfiles
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+  networks: [interna]
+
+services:
+  nginx:
+    build: ./docker/nginx
+    image: impulso-transporte-nginx:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/certs:/etc/nginx/certs:ro
+      - estaticos:/srv/static:ro
+      - documentos:/data/private:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [interna]
+
+  web:
+    <<: *app
+    entrypoint: ["/app/docker/web/entrypoint.sh"]
+    command: ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "3", "--timeout", "60",
+              "--access-logfile", "-", "--forwarded-allow-ips", "*", "--control-socket", "/tmp/gunicorn.ctl"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/salud/').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  tareas:
+    <<: *app
+    command: ["python", "manage.py", "programador"]
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_ADMIN_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Definir POSTGRES_ADMIN_PASSWORD}
+      APP_DB_USER: ${APP_DB_USER:-impulso_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Definir APP_DB_PASSWORD}
+      APP_DB_NAME: ${APP_DB_NAME:-impulso_transporte}
+      APP_DB_EXTRA: ""
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./docker/db/01-usuario-app.sh:/docker-entrypoint-initdb.d/01-usuario-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 10s
+      retries: 10
+    restart: unless-stopped
+    networks: [interna]
+
+  backup:
+    build: ./docker/backup
+    image: impulso-transporte-backup:latest
+    environment:
+      PGHOST: db
+      PGUSER: ${APP_DB_USER:-impulso_app}
+      PGPASSWORD: ${APP_DB_PASSWORD}
+      PGDATABASE: ${APP_DB_NAME:-impulso_transporte}
+      BACKUP_DESTINO: ${BACKUP_DESTINO:-}
+      BACKUP_HORA: ${BACKUP_HORA:-02:00}
+      TZ: America/Argentina/Cordoba
+    volumes:
+      - documentos:/data/private:ro
+      - backups:/backups
+      - ./docker/backup/ssh:/root/.ssh:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [interna]
+
+volumes:
+  db:
+  documentos:
+  estaticos:
+  backups:
+
+networks:
+  interna:

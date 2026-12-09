@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block titulo %}Entrega de licencia{% endblock %}
+{% block contenido %}
+<h1 class="h3">Entrega de licencia {{ lic.numero_oficial }}</h1>
+<p>{{ lic.ciudadano.nombre_completo }} · {{ lic.ciudadano.tipo_documento }} {{ lic.ciudadano.numero_documento }} · Categorías {{ lic.codigos_categorias }} · Vence {{ lic.fecha_vencimiento|date:"d/m/Y" }}</p>
+{% if lic.restricciones and ver_restricciones %}<div class="alert alert-info">Restricciones: {{ lic.restricciones }}</div>{% endif %}
+<div class="card"><div class="card-body"><form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+  <fieldset class="mb-3"><legend class="form-label fs-6">Retira</legend>{% for op in form.receptor_es_titular %}<div class="form-check form-check-inline">{{ op.tag }} <label class="form-check-label" for="{{ op.id_for_label }}">{{ op.choice_label }}</label></div>{% endfor %}</fieldset>
+  {% if terceros %}<div data-mostrar-si="receptor_es_titular=0" class="row g-3 mb-3">
+    <div class="col-md-3"><label class="form-label" for="id_receptor_tipo_documento">Tipo de documento</label>{{ form.receptor_tipo_documento }}</div>
+    <div class="col-md-3"><label class="form-label" for="id_receptor_numero_documento">Número</label>{{ form.receptor_numero_documento }}</div>
+    <div class="col-md-6"><label class="form-label" for="id_receptor_nombre_completo">Nombre completo</label>{{ form.receptor_nombre_completo }}</div>
+    <div class="col-12"><label class="form-label" for="id_autorizacion">Autorización escrita (PDF/JPG/PNG)</label>{{ form.autorizacion }}</div>
+  </div>{% else %}<p class="small text-muted">La entrega a terceros no está habilitada.</p>{% endif %}
+  <div class="mb-3"><label class="form-label" for="id_observaciones">Observaciones</label>{{ form.observaciones }}</div>
+  <button class="btn btn-primary">Registrar entrega</button></form></div></div>
+{% endblock %}

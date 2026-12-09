@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Carga histórica de licencia{% endblock %}
+{% block contenido %}
+<h1 class="h3">Carga histórica de licencia</h1>
+<p class="text-muted">Para licencias emitidas antes del sistema, necesarias para renovaciones, duplicados o ampliaciones. Quedan marcadas como «carga histórica».</p>
+<div class="card"><div class="card-body"><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "_form.html" %}<button class="btn btn-primary mt-3">Guardar</button></form></div></div>
+{% endblock %}

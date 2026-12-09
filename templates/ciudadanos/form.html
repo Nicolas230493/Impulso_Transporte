@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">{{ titulo }}</h1>
+<div class="card"><div class="card-body">
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "_form.html" with columnas="col-md-4" %}
+  <p class="form-text mt-3">Grupo sanguíneo y donación de órganos son datos sensibles: solo los ve quien edita ciudadanos.</p>
+  <button class="btn btn-primary">Guardar</button>
+  <a href="{% if c %}{% url 'ciudadanos:detalle' c.uuid %}{% else %}{% url 'ciudadanos:lista' %}{% endif %}" class="btn btn-link">Cancelar</a>
+</form></div></div>
+{% endblock %}

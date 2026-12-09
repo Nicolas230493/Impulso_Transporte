@@ -1,0 +1,9 @@
+[run]
+source = apps
+omit =
+    */migrations/*
+    */tests/*
+    apps/core/management/commands/cargar_demo.py
+
+[report]
+fail_under = 80

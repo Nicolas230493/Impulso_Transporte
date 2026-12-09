@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block titulo %}Turnos{% endblock %}
+{% block contenido %}
+<h1 class="h3">Agenda de turnos</h1>
+<form method="get" class="card card-body mb-3"><div class="row g-2 align-items-end">
+  <div class="col-md-5"><label class="form-label" for="f-agenda">Agenda</label><select id="f-agenda" name="agenda" class="form-select">{% for a in agendas %}<option value="{{ a.pk }}"{% if a == agenda %} selected{% endif %}>{{ a.nombre }}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><label class="form-label" for="f-fecha">Fecha</label><input id="f-fecha" type="date" name="fecha" value="{{ fecha|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-md-3"><button class="btn btn-outline-primary w-100">Ver</button></div></div></form>
+{% if not agenda %}<div class="alert alert-info">No hay agendas activas. Un Administrador puede crearlas en Catálogos.</div>{% else %}
+<div class="row g-3">
+<div class="col-xl-8"><div class="card"><div class="card-header d-flex justify-content-between align-items-center">
+  <span>{{ agenda.nombre }} · {{ fecha|date:"l d/m/Y" }}</span>
+  <form method="post" action="{% url 'turnos:ausentes_lote' %}" data-confirmar="¿Marcar como ausentes todos los turnos reservados sin atender?">{% csrf_token %}<input type="hidden" name="fecha" value="{{ fecha|date:'Y-m-d' }}"><input type="hidden" name="agenda" value="{{ agenda.pk }}"><button class="btn btn-sm btn-outline-secondary">Marcar ausentes</button></form></div>
+  {% if not habilitado %}<div class="card-body"><div class="alert alert-warning mb-0">Día no habilitado (no laborable, feriado o cierre).</div></div>{% endif %}
+  <div class="table-responsive"><table class="table mb-0 tabla-compacta align-middle">
+    <thead><tr><th>Hora</th><th>Cupo</th><th>Turnos</th></tr></thead><tbody>
+    {% for f, turnos in filas %}<tr class="{% if f.disponibles == 0 %}franja-llena{% endif %}"><td>{{ f.hora|time:"H:i" }}</td><td>{{ f.ocupados }}/{{ f.cupo }}</td><td>
+      {% for tu in turnos %}<div class="d-flex flex-wrap gap-1 align-items-center mb-1">
+        <span>{{ tu.ciudadano.nombre_completo }}{% if tu.tramite %} · <a href="{% url 'tramites:detalle' tu.tramite.numero %}">{{ tu.tramite.numero }}</a>{% endif %} · <em>{{ tu.get_estado_display }}</em></span>
+        {% if tu.estado == 'RESERVADO' %}
+          <form method="post" action="{% url 'turnos:estado' tu.pk %}">{% csrf_token %}<input type="hidden" name="estado" value="PRESENTE"><button class="btn btn-sm btn-outline-success">Presente</button></form>
+          <form method="post" action="{% url 'turnos:estado' tu.pk %}">{% csrf_token %}<input type="hidden" name="estado" value="CANCELADO"><button class="btn btn-sm btn-outline-danger">Cancelar</button></form>
+          <form method="post" action="{% url 'turnos:reprogramar' tu.pk %}" class="d-flex gap-1">{% csrf_token %}<label class="visually-hidden" for="rf-{{ tu.pk }}">Nueva fecha</label><input id="rf-{{ tu.pk }}" type="date" name="fecha" class="form-control form-control-sm" required><label class="visually-hidden" for="rh-{{ tu.pk }}">Nueva hora</label><input id="rh-{{ tu.pk }}" type="time" name="hora" class="form-control form-control-sm" required><button class="btn btn-sm btn-outline-secondary">Reprogramar</button></form>
+        {% elif tu.estado == 'PRESENTE' %}
+          <form method="post" action="{% url 'turnos:estado' tu.pk %}">{% csrf_token %}<input type="hidden" name="estado" value="ATENDIDO"><button class="btn btn-sm btn-success">Atendido</button></form>
+        {% endif %}</div>{% endfor %}</td></tr>
+    {% empty %}{% if habilitado %}<tr><td colspan="3" class="text-muted">Sin franjas.</td></tr>{% endif %}{% endfor %}
+    </tbody></table></div></div></div>
+<div class="col-xl-4"><div class="card"><div class="card-header">Nuevo turno</div><div class="card-body">
+  <form method="post" action="{% url 'turnos:nuevo' %}">{% csrf_token %}{% include "_form.html" with columnas="col-12" %}
+    <div class="mt-2 small">Horarios disponibles:</div><div id="horas-disponibles" class="mt-1" aria-live="polite"></div>
+    <button class="btn btn-primary mt-3 w-100">Reservar</button></form></div></div></div>
+</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">{{ titulo }}</h1>
+<div class="card"><div class="card-body">
+<form method="post">{% csrf_token %}{% include "_form.html" %}
+  <p class="form-text mt-3">Los roles del sistema son fijos. No podés modificar tus propios roles; el rol Administrador solo lo asigna otro Administrador.</p>
+  <button class="btn btn-primary">Guardar</button> <a href="{% url 'cuentas:usuarios' %}" class="btn btn-link">Cancelar</a>
+</form></div></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block titulo %}Usuarios{% endblock %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 mb-0">Usuarios</h1>
+  <a href="{% url 'cuentas:usuario_nuevo' %}" class="btn btn-primary"><i class="bi bi-plus" aria-hidden="true"></i> Nuevo usuario</a></div>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+  <thead><tr><th>Usuario</th><th>Nombre</th><th>Roles</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead>
+  <tbody>{% for u in usuarios %}<tr>
+    <td>{{ u.username }}</td><td>{{ u.get_full_name }}</td>
+    <td>{% for g in u.groups.all %}<span class="badge bg-secondary">{{ g.name }}</span> {% endfor %}</td>
+    <td>{% if u.is_active %}<span class="badge bg-success">Activo</span>{% else %}<span class="badge bg-dark">Inactivo</span>{% endif %}</td>
+    <td class="text-end">
+      <a href="{% url 'cuentas:usuario_editar' u.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+      {% if u.pk != user.pk %}
+      <form method="post" action="{% url 'cuentas:usuario_reset_password' u.pk %}" class="d-inline" data-confirmar="¿Restablecer la contraseña de {{ u.username }}?">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Restablecer contraseña</button></form>
+      <form method="post" action="{% url 'cuentas:usuario_reset_2fa' u.pk %}" class="d-inline" data-confirmar="¿Restablecer el 2FA de {{ u.username }}?">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Restablecer 2FA</button></form>
+      {% if u.is_active %}<form method="post" action="{% url 'cuentas:usuario_desactivar' u.pk %}" class="d-inline" data-confirmar="¿Desactivar a {{ u.username }}?">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Desactivar</button></form>{% endif %}
+      {% endif %}
+    </td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

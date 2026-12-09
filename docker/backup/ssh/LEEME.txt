@@ -1,0 +1,2 @@
+Si BACKUP_DESTINO es remoto (usuario@host:/ruta), colocar aquí la clave privada id_ed25519 y known_hosts.
+Estos archivos NO se versionan.

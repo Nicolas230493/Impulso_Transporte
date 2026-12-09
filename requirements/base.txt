@@ -1,0 +1,12 @@
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
+argon2-cffi>=23.1
+django-otp>=1.5,<2
+qrcode>=7.4
+django-axes>=7.0,<9
+django-environ>=0.11
+reportlab>=4.2
+openpyxl>=3.1
+python-magic>=0.4.27
+whitenoise>=6.7
+gunicorn>=23.0

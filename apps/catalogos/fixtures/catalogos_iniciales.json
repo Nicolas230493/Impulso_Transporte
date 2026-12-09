@@ -1,0 +1,1385 @@
+[
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 1,
+  "fields": {
+   "codigo": "PRIMERA",
+   "nombre": "Primera licencia",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": true,
+   "requiere_teorico": true,
+   "requiere_practico": true,
+   "requiere_licencia_previa": false,
+   "requiere_categorias": true,
+   "genera_licencia": true,
+   "es_ampliacion": false,
+   "dias_vencimiento_tramite": 180,
+   "activo": true,
+   "orden": 1,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 2,
+  "fields": {
+   "codigo": "RENOVACION",
+   "nombre": "Renovación",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": true,
+   "requiere_teorico": false,
+   "requiere_practico": false,
+   "requiere_licencia_previa": true,
+   "requiere_categorias": true,
+   "genera_licencia": true,
+   "es_ampliacion": false,
+   "dias_vencimiento_tramite": 180,
+   "activo": true,
+   "orden": 2,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 3,
+  "fields": {
+   "codigo": "DUPLICADO",
+   "nombre": "Duplicado (pérdida, robo o deterioro)",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": false,
+   "requiere_teorico": false,
+   "requiere_practico": false,
+   "requiere_licencia_previa": true,
+   "requiere_categorias": false,
+   "genera_licencia": true,
+   "es_ampliacion": false,
+   "dias_vencimiento_tramite": 90,
+   "activo": true,
+   "orden": 3,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 4,
+  "fields": {
+   "codigo": "AMPLIACION",
+   "nombre": "Ampliación de categoría",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": true,
+   "requiere_teorico": true,
+   "requiere_practico": true,
+   "requiere_licencia_previa": true,
+   "requiere_categorias": true,
+   "genera_licencia": true,
+   "es_ampliacion": true,
+   "dias_vencimiento_tramite": 180,
+   "activo": true,
+   "orden": 4,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 5,
+  "fields": {
+   "codigo": "CAMBIO_DOMICILIO",
+   "nombre": "Cambio de domicilio",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": false,
+   "requiere_teorico": false,
+   "requiere_practico": false,
+   "requiere_licencia_previa": true,
+   "requiere_categorias": false,
+   "genera_licencia": true,
+   "es_ampliacion": false,
+   "dias_vencimiento_tramite": 90,
+   "activo": true,
+   "orden": 5,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 6,
+  "fields": {
+   "codigo": "REEMPLAZO",
+   "nombre": "Reemplazo / cambio de datos",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": false,
+   "requiere_teorico": false,
+   "requiere_practico": false,
+   "requiere_licencia_previa": true,
+   "requiere_categorias": false,
+   "genera_licencia": true,
+   "es_ampliacion": false,
+   "dias_vencimiento_tramite": 90,
+   "activo": true,
+   "orden": 6,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramite",
+  "pk": 7,
+  "fields": {
+   "codigo": "OTRO",
+   "nombre": "Otro trámite",
+   "descripcion": "Configuración inicial (a validar con la Dirección de Transporte)",
+   "requiere_psicofisico": false,
+   "requiere_teorico": false,
+   "requiere_practico": false,
+   "requiere_licencia_previa": false,
+   "requiere_categorias": false,
+   "genera_licencia": true,
+   "es_ampliacion": false,
+   "dias_vencimiento_tramite": null,
+   "activo": true,
+   "orden": 7,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 1,
+  "fields": {
+   "codigo": "DOC_IDENTIDAD",
+   "nombre": "Documento de identidad",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 2,
+  "fields": {
+   "codigo": "CONST_DOMICILIO",
+   "nombre": "Constancia de domicilio",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 3,
+  "fields": {
+   "codigo": "COMP_PAGO",
+   "nombre": "Comprobante de pago",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 4,
+  "fields": {
+   "codigo": "CENAT",
+   "nombre": "Certificado de antecedentes de tránsito (CENAT)",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 5,
+  "fields": {
+   "codigo": "CERT_GRUPO_SANG",
+   "nombre": "Certificado de grupo sanguíneo",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 6,
+  "fields": {
+   "codigo": "DENUNCIA",
+   "nombre": "Denuncia por robo o extravío",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 7,
+  "fields": {
+   "codigo": "LIC_ANTERIOR",
+   "nombre": "Licencia anterior",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.requisito",
+  "pk": 8,
+  "fields": {
+   "codigo": "AUT_PADRES",
+   "nombre": "Autorización de padres o tutores (menores)",
+   "descripcion": "Requisito de ejemplo (a validar con la Dirección de Transporte)",
+   "requiere_archivo": true,
+   "es_sensible": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 1,
+  "fields": {
+   "tipo_tramite": 1,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 2,
+  "fields": {
+   "tipo_tramite": 1,
+   "requisito": 2,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 2
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 3,
+  "fields": {
+   "tipo_tramite": 1,
+   "requisito": 3,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 3
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 4,
+  "fields": {
+   "tipo_tramite": 1,
+   "requisito": 4,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 4
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 5,
+  "fields": {
+   "tipo_tramite": 1,
+   "requisito": 5,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 5
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 6,
+  "fields": {
+   "tipo_tramite": 1,
+   "requisito": 8,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": 17,
+   "orden": 6
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 7,
+  "fields": {
+   "tipo_tramite": 2,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 8,
+  "fields": {
+   "tipo_tramite": 2,
+   "requisito": 2,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 2
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 9,
+  "fields": {
+   "tipo_tramite": 2,
+   "requisito": 3,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 3
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 10,
+  "fields": {
+   "tipo_tramite": 2,
+   "requisito": 4,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 4
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 11,
+  "fields": {
+   "tipo_tramite": 2,
+   "requisito": 7,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 5
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 12,
+  "fields": {
+   "tipo_tramite": 3,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 13,
+  "fields": {
+   "tipo_tramite": 3,
+   "requisito": 3,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 2
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 14,
+  "fields": {
+   "tipo_tramite": 3,
+   "requisito": 6,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 3
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 15,
+  "fields": {
+   "tipo_tramite": 4,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 16,
+  "fields": {
+   "tipo_tramite": 4,
+   "requisito": 3,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 2
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 17,
+  "fields": {
+   "tipo_tramite": 4,
+   "requisito": 4,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 3
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 18,
+  "fields": {
+   "tipo_tramite": 4,
+   "requisito": 7,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 4
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 19,
+  "fields": {
+   "tipo_tramite": 4,
+   "requisito": 8,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": 17,
+   "orden": 5
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 20,
+  "fields": {
+   "tipo_tramite": 5,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 21,
+  "fields": {
+   "tipo_tramite": 5,
+   "requisito": 2,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 2
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 22,
+  "fields": {
+   "tipo_tramite": 5,
+   "requisito": 3,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 3
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 23,
+  "fields": {
+   "tipo_tramite": 5,
+   "requisito": 7,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 4
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 24,
+  "fields": {
+   "tipo_tramite": 6,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 25,
+  "fields": {
+   "tipo_tramite": 6,
+   "requisito": 3,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 2
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 26,
+  "fields": {
+   "tipo_tramite": 6,
+   "requisito": 7,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 3
+  }
+ },
+ {
+  "model": "catalogos.tipotramiterequisito",
+  "pk": 27,
+  "fields": {
+   "tipo_tramite": 7,
+   "requisito": 1,
+   "obligatorio": true,
+   "condicion_edad_min": null,
+   "condicion_edad_max": null,
+   "orden": 1
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 1,
+  "fields": {
+   "codigo": "A.1.1",
+   "nombre": "Ciclomotores hasta 50 cc",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 16,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 2,
+  "fields": {
+   "codigo": "A.1.2",
+   "nombre": "Motocicletas hasta 150 cc",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 3,
+  "fields": {
+   "codigo": "A.1.3",
+   "nombre": "Motocicletas de 150 a 300 cc",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": 2,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 4,
+  "fields": {
+   "codigo": "A.1.4",
+   "nombre": "Motocicletas de más de 300 cc",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 18,
+   "requiere_categoria_previa": 3,
+   "anios_antiguedad_previa": 2,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 5,
+  "fields": {
+   "codigo": "A.2.1",
+   "nombre": "Triciclos y cuatriciclos hasta 300 cc",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 6,
+  "fields": {
+   "codigo": "A.2.2",
+   "nombre": "Triciclos y cuatriciclos de más de 300 cc",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 18,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 7,
+  "fields": {
+   "codigo": "B.1",
+   "nombre": "Automóviles y camionetas hasta 3.500 kg",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 8,
+  "fields": {
+   "codigo": "B.2",
+   "nombre": "Automóviles con acoplado hasta 750 kg",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 18,
+   "requiere_categoria_previa": 7,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 9,
+  "fields": {
+   "codigo": "C.1",
+   "nombre": "Camiones sin acoplado hasta 12.000 kg",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 7,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 10,
+  "fields": {
+   "codigo": "C.2",
+   "nombre": "Camiones sin acoplado hasta 24.000 kg",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 9,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 11,
+  "fields": {
+   "codigo": "C.3",
+   "nombre": "Camiones sin acoplado de más de 24.000 kg",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 10,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 12,
+  "fields": {
+   "codigo": "D.1",
+   "nombre": "Transporte de pasajeros hasta 8 plazas",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 7,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 13,
+  "fields": {
+   "codigo": "D.2",
+   "nombre": "Transporte de pasajeros de más de 8 plazas",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 12,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 14,
+  "fields": {
+   "codigo": "D.3",
+   "nombre": "Servicios de urgencia, emergencia y similares",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 7,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 15,
+  "fields": {
+   "codigo": "D.4",
+   "nombre": "Transporte escolar y de personas con discapacidad",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 12,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 16,
+  "fields": {
+   "codigo": "E.1",
+   "nombre": "Camiones articulados o con acoplado",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": 9,
+   "anios_antiguedad_previa": 1,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 17,
+  "fields": {
+   "codigo": "E.2",
+   "nombre": "Maquinaria especial no agrícola",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 21,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": true,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 18,
+  "fields": {
+   "codigo": "F",
+   "nombre": "Vehículos adaptados para personas con discapacidad",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 19,
+  "fields": {
+   "codigo": "G.1",
+   "nombre": "Tractores agrícolas",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.categoria",
+  "pk": 20,
+  "fields": {
+   "codigo": "G.2",
+   "nombre": "Maquinaria especial agrícola",
+   "descripcion": "Valores iniciales (a validar con la Dirección de Transporte)",
+   "edad_minima": 17,
+   "requiere_categoria_previa": null,
+   "anios_antiguedad_previa": 0,
+   "es_profesional": false,
+   "activo": true,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 1,
+  "fields": {
+   "categoria": null,
+   "edad_desde": 16,
+   "edad_hasta": 20,
+   "es_primera_licencia": true,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 2,
+  "fields": {
+   "categoria": null,
+   "edad_desde": 16,
+   "edad_hasta": 20,
+   "es_primera_licencia": false,
+   "anios_vigencia": 3,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 3,
+  "fields": {
+   "categoria": null,
+   "edad_desde": 21,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 5,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 4,
+  "fields": {
+   "categoria": null,
+   "edad_desde": 65,
+   "edad_hasta": 69,
+   "es_primera_licencia": null,
+   "anios_vigencia": 3,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 5,
+  "fields": {
+   "categoria": null,
+   "edad_desde": 70,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 6,
+  "fields": {
+   "categoria": 9,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 7,
+  "fields": {
+   "categoria": 9,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 8,
+  "fields": {
+   "categoria": 9,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 9,
+  "fields": {
+   "categoria": 10,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 10,
+  "fields": {
+   "categoria": 10,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 11,
+  "fields": {
+   "categoria": 10,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 12,
+  "fields": {
+   "categoria": 11,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 13,
+  "fields": {
+   "categoria": 11,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 14,
+  "fields": {
+   "categoria": 11,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 15,
+  "fields": {
+   "categoria": 12,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 16,
+  "fields": {
+   "categoria": 12,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 17,
+  "fields": {
+   "categoria": 12,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 18,
+  "fields": {
+   "categoria": 13,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 19,
+  "fields": {
+   "categoria": 13,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 20,
+  "fields": {
+   "categoria": 13,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 21,
+  "fields": {
+   "categoria": 14,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 22,
+  "fields": {
+   "categoria": 14,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 23,
+  "fields": {
+   "categoria": 14,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 24,
+  "fields": {
+   "categoria": 15,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 25,
+  "fields": {
+   "categoria": 15,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 26,
+  "fields": {
+   "categoria": 15,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 27,
+  "fields": {
+   "categoria": 16,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 28,
+  "fields": {
+   "categoria": 16,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 29,
+  "fields": {
+   "categoria": 16,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 30,
+  "fields": {
+   "categoria": 17,
+   "edad_desde": 21,
+   "edad_hasta": 45,
+   "es_primera_licencia": null,
+   "anios_vigencia": 2,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 31,
+  "fields": {
+   "categoria": 17,
+   "edad_desde": 46,
+   "edad_hasta": 64,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ },
+ {
+  "model": "catalogos.reglavigencia",
+  "pk": 32,
+  "fields": {
+   "categoria": 17,
+   "edad_desde": 65,
+   "edad_hasta": 120,
+   "es_primera_licencia": null,
+   "anios_vigencia": 1,
+   "vigente_desde": "2020-01-01",
+   "vigente_hasta": null,
+   "creado_en": "2026-12-01T00:00:00-03:00",
+   "modificado_en": "2026-12-01T00:00:00-03:00"
+  }
+ }
+]

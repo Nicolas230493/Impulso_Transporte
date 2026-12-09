@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Catálogos{% endblock %}
+{% block contenido %}
+<h1 class="h3">Catálogos y parámetros</h1>
+<p class="text-muted">Los valores iniciales están marcados «a validar» con la Dirección de Transporte. No se borran registros: se desactivan.</p>
+<div class="list-group">{% for clave, titulo in catalogos %}<a class="list-group-item list-group-item-action" href="{% url 'catalogos:lista' clave %}">{{ titulo }}</a>{% endfor %}</div>
+{% endblock %}

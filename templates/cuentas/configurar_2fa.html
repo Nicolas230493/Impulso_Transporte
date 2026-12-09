@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block titulo %}Configurar 2FA{% endblock %}
+{% block contenido %}
+<div class="mx-auto card shadow-sm login-caja"><div class="card-body p-4">
+  <h1 class="h4">Activá la verificación en dos pasos</h1>
+  <ol class="small">
+    <li>Instalá una aplicación autenticadora (Google Authenticator, Microsoft Authenticator, FreeOTP…).</li>
+    <li>Escaneá el código QR o cargá la clave manualmente.</li>
+    <li>Ingresá el código de 6 dígitos que muestra la aplicación.</li>
+  </ol>
+  <div class="text-center qr mb-2"><img src="{{ qr }}" alt="Código QR para la aplicación autenticadora"></div>
+  <p class="small text-center">Clave: <code>{{ clave }}</code></p>
+  <form method="post">{% csrf_token %}{% include "_form.html" with columnas="col-12" %}
+    <button class="btn btn-primary w-100 mt-3">Activar</button></form>
+  <form method="post" action="{% url 'cuentas:logout' %}" class="mt-3">{% csrf_token %}<button class="btn btn-link p-0">Salir</button></form>
+</div></div>
+{% endblock %}
